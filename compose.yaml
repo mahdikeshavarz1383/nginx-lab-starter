@@ -1,0 +1,24 @@
+services:
+  python-app:
+    build: .
+    container_name: nginx-lab-app
+    restart: unless-stopped
+    expose:
+      - "5000"
+    networks:
+      - lab-network
+
+  nginx:
+    image: nginx:stable
+    container_name: nginx-lab-proxy
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    networks:
+      - lab-network
+    depends_on:
+      - python-app
+
+networks:
+  lab-network:
+    driver: bridge
